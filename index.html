@@ -1,0 +1,1075 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Respiratory System Lab | BIO102L</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Crimson+Pro:ital,wght@0,400;0,600;1,400&display=swap');
+
+  :root {
+    --navy: #0f1f3d;
+    --navy-mid: #1a2f52;
+    --navy-light: #243a63;
+    --gold: #c9a84c;
+    --gold-light: #e2c47a;
+    --white: #ffffff;
+    --border: rgba(201,168,76,0.25);
+    --green: #27ae60;
+    --green-light: #82e0aa;
+    --red: #e74c3c;
+    --red-light: #f1948a;
+    --teal: #16a085;
+    --teal-light: #76d7c4;
+    --blue: #2980b9;
+    --blue-light: #7fb3d3;
+    --orange: #e67e22;
+    --orange-light: #f0a85a;
+    --purple: #8e44ad;
+    --purple-light: #bb8fce;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Inter', sans-serif; background: var(--navy); color: var(--white); min-height: 100vh; }
+
+  .lab-header { background: linear-gradient(135deg, var(--navy) 0%, var(--navy-mid) 100%); border-bottom: 2px solid var(--gold); padding: 28px 40px 20px; }
+  .lab-badge { display: inline-block; font-size: 10px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--gold); border: 1px solid var(--gold); padding: 3px 10px; border-radius: 2px; margin-bottom: 10px; }
+  .lab-title { font-family: 'Crimson Pro', serif; font-size: 32px; font-weight: 600; color: var(--white); line-height: 1.2; }
+  .lab-subtitle { font-size: 13px; color: var(--gold-light); margin-top: 4px; letter-spacing: 0.5px; }
+  .lab-meta { display: flex; gap: 24px; margin-top: 14px; flex-wrap: wrap; }
+  .lab-meta-item { font-size: 12px; color: rgba(255,255,255,0.6); display: flex; align-items: center; gap: 5px; }
+  .lab-meta-item span { color: var(--gold-light); }
+
+  .progress-bar-wrap { background: var(--navy-light); border-bottom: 1px solid var(--border); padding: 8px 40px; display: flex; align-items: center; gap: 12px; }
+  .progress-label { font-size: 10px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: rgba(255,255,255,0.35); white-space: nowrap; }
+  .progress-track { flex: 1; height: 4px; background: rgba(255,255,255,0.08); border-radius: 2px; overflow: hidden; }
+  .progress-fill { height: 100%; background: linear-gradient(90deg, var(--gold), var(--gold-light)); border-radius: 2px; transition: width 0.5s ease; width: 20%; }
+
+  .tab-nav { background: var(--navy-mid); border-bottom: 1px solid var(--border); display: flex; overflow-x: auto; padding: 0 40px; }
+  .tab-btn { background: none; border: none; color: rgba(255,255,255,0.45); font-family: 'Inter', sans-serif; font-size: 12px; font-weight: 600; letter-spacing: 0.5px; padding: 14px 18px 12px; cursor: pointer; border-bottom: 3px solid transparent; white-space: nowrap; transition: all 0.2s; display: flex; align-items: center; gap: 7px; }
+  .tab-btn:hover { color: rgba(255,255,255,0.75); }
+  .tab-btn.active { color: var(--gold); border-bottom-color: var(--gold); }
+  .tab-num { display: inline-flex; align-items: center; justify-content: center; width: 18px; height: 18px; border-radius: 50%; background: rgba(255,255,255,0.08); font-size: 10px; }
+  .tab-btn.active .tab-num { background: var(--gold); color: var(--navy); }
+  .tab-btn.complete .tab-num { background: var(--green); color: white; }
+
+  .tab-content { display: none; padding: 36px 40px; max-width: 960px; margin: 0 auto; }
+  .tab-content.active { display: block; }
+
+  .section-eyebrow { font-size: 10px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--gold); margin-bottom: 8px; }
+  .section-title { font-family: 'Crimson Pro', serif; font-size: 26px; font-weight: 600; color: var(--white); margin-bottom: 6px; line-height: 1.3; }
+  .section-intro { font-size: 14px; color: rgba(255,255,255,0.7); line-height: 1.7; max-width: 720px; margin-bottom: 28px; }
+
+  .card { background: var(--navy-mid); border: 1px solid var(--border); border-radius: 8px; padding: 22px 24px; margin-bottom: 20px; }
+  .card-title { font-size: 12px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: var(--gold); margin-bottom: 12px; }
+
+  .callout { background: rgba(201,168,76,0.08); border-left: 3px solid var(--gold); border-radius: 0 6px 6px 0; padding: 14px 18px; margin: 16px 0; font-size: 13px; color: rgba(255,255,255,0.85); line-height: 1.6; }
+  .callout strong { color: var(--gold-light); }
+  .notice { background: rgba(22,160,133,0.1); border-left: 3px solid var(--teal-light); border-radius: 0 6px 6px 0; padding: 14px 18px; margin: 16px 0; font-size: 13px; color: rgba(255,255,255,0.85); line-height: 1.6; }
+
+  /* ===== DIAPHRAGM ANIMATOR ===== */
+  .diaphragm-sim {
+    display: flex; flex-direction: column; align-items: center; gap: 16px;
+    padding: 20px 0;
+  }
+
+  .diaphragm-svg-wrap {
+    position: relative;
+    width: 280px; height: 320px;
+  }
+
+  .breath-controls {
+    display: flex; gap: 12px; align-items: center; flex-wrap: wrap; justify-content: center;
+  }
+
+  .breath-btn {
+    background: rgba(41,128,185,0.15); border: 1px solid rgba(41,128,185,0.4);
+    color: var(--blue-light); font-family: 'Inter', sans-serif;
+    font-size: 12px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase;
+    padding: 10px 22px; border-radius: 4px; cursor: pointer; transition: all 0.2s;
+  }
+
+  .breath-btn:hover { background: rgba(41,128,185,0.25); }
+  .breath-btn.exhale { background: rgba(231,76,60,0.12); border-color: rgba(231,76,60,0.35); color: var(--red-light); }
+  .breath-btn.exhale:hover { background: rgba(231,76,60,0.22); }
+
+  .pressure-display {
+    display: flex; gap: 20px; flex-wrap: wrap; justify-content: center;
+  }
+
+  .pressure-chip {
+    padding: 8px 16px; border-radius: 6px; text-align: center;
+  }
+
+  .pressure-chip-val { font-size: 18px; font-weight: 700; font-family: 'Crimson Pro', serif; }
+  .pressure-chip-label { font-size: 10px; color: rgba(255,255,255,0.4); letter-spacing: 0.5px; margin-top: 2px; }
+
+  .breath-state-label {
+    font-size: 14px; font-weight: 700; letter-spacing: 0.5px;
+    padding: 6px 18px; border-radius: 20px;
+    transition: all 0.5s;
+  }
+
+  /* ===== CHEST MEASUREMENT ===== */
+  .measure-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 14px; margin-bottom: 16px;
+  }
+
+  .measure-group { display: flex; flex-direction: column; gap: 5px; }
+  .measure-label { font-size: 10px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: rgba(255,255,255,0.4); }
+
+  .measure-input {
+    background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 4px; color: var(--white); font-family: 'Inter', sans-serif;
+    font-size: 18px; font-weight: 600; padding: 9px 14px; width: 100%; outline: none;
+    transition: border-color 0.2s;
+  }
+
+  .measure-input:focus { border-color: var(--gold); }
+
+  .calc-btn {
+    background: linear-gradient(135deg, var(--gold), var(--gold-light)); border: none;
+    color: var(--navy); font-family: 'Inter', sans-serif; font-size: 12px; font-weight: 700;
+    letter-spacing: 1px; text-transform: uppercase; padding: 10px 24px; border-radius: 4px;
+    cursor: pointer; transition: all 0.2s;
+  }
+
+  .calc-btn:hover { opacity: 0.9; transform: translateY(-1px); }
+
+  .chest-result {
+    display: none; margin-top: 16px;
+    background: rgba(201,168,76,0.08); border: 1px solid var(--border);
+    border-radius: 8px; padding: 16px 18px;
+    animation: fadeIn 0.4s ease;
+  }
+
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+  .chest-result-main { font-size: 28px; font-weight: 700; color: var(--gold-light); font-family: 'Crimson Pro', serif; }
+  .chest-result-sub { font-size: 12px; color: rgba(255,255,255,0.5); margin-top: 4px; }
+
+  /* Chest expansion viz */
+  .chest-viz { display: flex; align-items: center; gap: 14px; margin-top: 12px; flex-wrap: wrap; }
+  .chest-circle-wrap { text-align: center; }
+  .chest-circle-label { font-size: 10px; color: rgba(255,255,255,0.35); letter-spacing: 0.5px; margin-top: 5px; }
+  .chest-arrow { font-size: 20px; color: var(--gold); }
+
+  /* ===== BREATH HOLD TIMER ===== */
+  .timer-display {
+    text-align: center; padding: 20px;
+    background: rgba(0,0,0,0.2); border: 1px solid rgba(255,255,255,0.07);
+    border-radius: 10px; margin-bottom: 16px;
+  }
+
+  .timer-number {
+    font-size: 64px; font-weight: 700; font-family: 'Crimson Pro', serif;
+    color: var(--gold-light); line-height: 1; transition: color 0.3s;
+  }
+
+  .timer-number.warning { color: var(--orange-light); }
+  .timer-number.danger { color: var(--red-light); }
+
+  .timer-unit { font-size: 14px; color: rgba(255,255,255,0.35); margin-top: 4px; }
+
+  .timer-state {
+    font-size: 13px; font-weight: 600; color: rgba(255,255,255,0.5);
+    margin-top: 8px; min-height: 20px;
+  }
+
+  .timer-controls { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-bottom: 16px; }
+
+  .timer-btn {
+    font-family: 'Inter', sans-serif; font-size: 12px; font-weight: 700;
+    letter-spacing: 1px; text-transform: uppercase; padding: 10px 22px;
+    border-radius: 4px; border: none; cursor: pointer; transition: all 0.2s;
+  }
+
+  .timer-btn.start { background: linear-gradient(135deg, var(--teal), var(--teal-light)); color: var(--white); }
+  .timer-btn.start:hover { opacity: 0.9; }
+  .timer-btn.stop { background: linear-gradient(135deg, var(--red), var(--red-light)); color: var(--white); }
+  .timer-btn.next { background: rgba(201,168,76,0.15); border: 1px solid var(--gold); color: var(--gold); }
+  .timer-btn.next:hover { background: rgba(201,168,76,0.25); }
+  .timer-btn:disabled { opacity: 0.3; cursor: not-allowed; transform: none !important; }
+
+  /* Trial table */
+  .trial-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  .trial-table th { text-align: left; font-size: 10px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: rgba(255,255,255,0.4); padding: 8px 12px; border-bottom: 1px solid var(--border); }
+  .trial-table td { padding: 10px 12px; border-bottom: 1px solid rgba(255,255,255,0.05); color: rgba(255,255,255,0.75); vertical-align: middle; }
+  .trial-table tr:last-child td { border-bottom: none; }
+
+  .trial-cell { font-size: 18px; font-weight: 700; color: var(--gold-light); }
+  .trial-bar { display: inline-flex; align-items: center; gap: 8px; }
+  .trial-bar-track { width: 80px; height: 6px; background: rgba(255,255,255,0.06); border-radius: 3px; overflow: hidden; }
+  .trial-bar-fill { height: 100%; border-radius: 3px; transition: width 0.5s ease; }
+
+  .phase-badge { display: inline-block; font-size: 10px; font-weight: 700; padding: 2px 8px; border-radius: 3px; }
+  .phase-badge.hyper { background: rgba(41,128,185,0.2); color: var(--blue-light); border: 1px solid rgba(41,128,185,0.3); }
+  .phase-badge.exhale-phase { background: rgba(231,76,60,0.15); color: var(--red-light); border: 1px solid rgba(231,76,60,0.3); }
+
+  .current-trial-indicator {
+    display: flex; align-items: center; gap: 8px;
+    font-size: 12px; color: rgba(255,255,255,0.5); margin-bottom: 10px;
+  }
+
+  .trial-dot {
+    width: 10px; height: 10px; border-radius: 50%;
+    background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2);
+    transition: all 0.3s;
+  }
+
+  .trial-dot.active { background: var(--gold); border-color: var(--gold); }
+  .trial-dot.done { background: var(--green); border-color: var(--green); }
+
+  /* Exercise section */
+  .exercise-timer {
+    display: flex; flex-direction: column; align-items: center; gap: 12px;
+    padding: 20px; background: rgba(231,76,60,0.06); border: 1px solid rgba(231,76,60,0.2);
+    border-radius: 8px; text-align: center;
+  }
+
+  .exercise-timer-num { font-size: 48px; font-weight: 700; font-family: 'Crimson Pro', serif; color: var(--red-light); }
+  .exercise-input { width: 100px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.15); border-radius: 4px; color: var(--gold-light); font-family: 'Inter', sans-serif; font-size: 20px; font-weight: 700; padding: 8px 12px; text-align: center; outline: none; }
+
+  /* ===== GAS EXCHANGE ===== */
+  .gas-flow {
+    display: flex; flex-direction: column; gap: 8px; margin: 14px 0;
+  }
+
+  .gas-step {
+    display: flex; align-items: center; gap: 12px;
+    padding: 10px 14px; border-radius: 6px; font-size: 13px;
+    border: 1px solid;
+  }
+
+  .gas-step-icon { font-size: 20px; min-width: 28px; text-align: center; }
+  .gas-step-text { flex: 1; color: rgba(255,255,255,0.8); line-height: 1.5; }
+  .gas-step-val { font-size: 12px; font-weight: 700; white-space: nowrap; }
+
+  /* NAV */
+  .nav-row { display: flex; align-items: center; justify-content: space-between; margin-top: 36px; padding-top: 20px; border-top: 1px solid var(--border); }
+  .btn { font-family: 'Inter', sans-serif; font-size: 12px; font-weight: 700; letter-spacing: 0.5px; padding: 10px 22px; border-radius: 4px; border: none; cursor: pointer; transition: all 0.2s; }
+  .btn-primary { background: linear-gradient(135deg, var(--gold), var(--gold-light)); color: var(--navy); }
+  .btn-primary:hover { opacity: 0.9; transform: translateY(-1px); }
+  .btn-nav { background: rgba(255,255,255,0.06); color: rgba(255,255,255,0.6); border: 1px solid rgba(255,255,255,0.12); }
+  .btn-nav:hover { background: rgba(255,255,255,0.1); color: var(--white); }
+
+  /* INVESTIGATION */
+  .investigation-section { margin-bottom: 28px; }
+  .inv-section-title { font-size: 11px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: var(--gold); margin-bottom: 14px; padding-bottom: 6px; border-bottom: 1px solid var(--border); }
+  .question-block { background: var(--navy-mid); border: 1px solid var(--border); border-radius: 8px; padding: 18px 20px; margin-bottom: 12px; }
+  .question-text { font-size: 13px; color: rgba(255,255,255,0.85); line-height: 1.6; margin-bottom: 12px; display: flex; gap: 10px; align-items: flex-start; }
+  .question-num { display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; min-width: 22px; border-radius: 50%; background: rgba(201,168,76,0.15); border: 1px solid rgba(201,168,76,0.35); font-size: 11px; font-weight: 700; color: var(--gold); margin-top: 1px; }
+  .answer-area { width: 100%; min-height: 90px; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.12); border-radius: 4px; color: var(--white); font-family: 'Inter', sans-serif; font-size: 13px; line-height: 1.6; padding: 10px 14px; resize: vertical; transition: border-color 0.2s; outline: none; }
+  .answer-area:focus { border-color: rgba(201,168,76,0.5); background: rgba(255,255,255,0.06); }
+  .answer-area::placeholder { color: rgba(255,255,255,0.2); }
+  .export-box { background: var(--navy-mid); border: 1px solid var(--border); border-radius: 8px; padding: 22px 24px; margin-top: 28px; }
+  .export-title { font-size: 13px; font-weight: 700; color: var(--gold); margin-bottom: 10px; }
+  .export-area { width: 100%; height: 180px; background: rgba(0,0,0,0.3); border: 1px solid rgba(255,255,255,0.1); border-radius: 4px; color: rgba(255,255,255,0.6); font-family: 'Courier New', monospace; font-size: 11px; line-height: 1.5; padding: 10px 14px; resize: none; outline: none; margin-bottom: 12px; }
+  .export-btns { display: flex; gap: 10px; flex-wrap: wrap; }
+  .btn-secondary { background: rgba(255,255,255,0.06); color: rgba(255,255,255,0.6); border: 1px solid rgba(255,255,255,0.12); }
+  .btn-secondary:hover { background: rgba(255,255,255,0.1); }
+</style>
+</head>
+<body>
+
+<div class="lab-header">
+  <div class="lab-badge">BIO102L &bull; Respiratory System Lab</div>
+  <div class="lab-title">The Respiratory System &amp; Breathing Mechanics</div>
+  <div class="lab-subtitle">Pressure &amp; Volume &bull; Chest Measurement &bull; Breath-Hold Experiments &bull; Gas Exchange</div>
+  <div class="lab-meta">
+    <div class="lab-meta-item">&#129754; <span>Live breath-hold timer</span></div>
+    <div class="lab-meta-item">&#129809; <span>Personalized measurements</span></div>
+    <div class="lab-meta-item">&#9201; Est. <span>50&ndash;65 min</span></div>
+  </div>
+</div>
+
+<div class="progress-bar-wrap">
+  <div class="progress-label">Progress</div>
+  <div class="progress-track"><div class="progress-fill" id="progressBar"></div></div>
+</div>
+
+<div class="tab-nav">
+  <button class="tab-btn active" id="tab-btn-1" onclick="showTab(1)"><span class="tab-num" id="tab-num-1">1</span> Background</button>
+  <button class="tab-btn" id="tab-btn-2" onclick="showTab(2)"><span class="tab-num" id="tab-num-2">2</span> Diaphragm Sim</button>
+  <button class="tab-btn" id="tab-btn-3" onclick="showTab(3)"><span class="tab-num" id="tab-num-3">3</span> Chest Measurement</button>
+  <button class="tab-btn" id="tab-btn-4" onclick="showTab(4)"><span class="tab-num" id="tab-num-4">4</span> Breath-Hold Timer</button>
+  <button class="tab-btn" id="tab-btn-5" onclick="showTab(5)"><span class="tab-num" id="tab-num-5">5</span> Gas Exchange</button>
+  <button class="tab-btn" id="tab-btn-6" onclick="showTab(6)"><span class="tab-num" id="tab-num-6">6</span> Investigation</button>
+</div>
+
+<!-- ==================== TAB 1: BACKGROUND ==================== -->
+<div class="tab-content active" id="tab-1">
+  <div class="section-eyebrow">Tab 1 &bull; Background</div>
+  <div class="section-title">How We Breathe: Pressure &amp; Volume</div>
+  <div class="section-intro">
+    Breathing is entirely mechanical — no pumping, no suction cups. Your body creates pressure differences by changing the volume of your chest cavity, and air flows in response. Understanding pressure-volume relationships is the key to understanding everything in this lab.
+  </div>
+
+  <div class="card">
+    <div class="card-title">Boyle's Law: The Physics of Breathing</div>
+    <div class="callout">
+      <strong>Boyle's Law:</strong> At constant temperature, pressure and volume are inversely related.<br>
+      <strong>P &times; V = constant</strong> — when volume increases, pressure decreases; when volume decreases, pressure increases.<br><br>
+      This is why breathing works: your muscles change the <em>volume</em> of your chest cavity, which changes the <em>pressure</em>, which drives air flow.
+    </div>
+    <div style="display:flex;gap:14px;flex-wrap:wrap;margin-top:14px;">
+      <div style="flex:1;min-width:200px;background:rgba(41,128,185,0.1);border:1px solid rgba(41,128,185,0.3);border-radius:8px;padding:14px;">
+        <div style="font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--blue-light);margin-bottom:6px;">&#8681; Inhale</div>
+        <div style="font-size:13px;color:rgba(255,255,255,0.7);line-height:1.5;">Diaphragm contracts &rarr; flattens downward &rarr; chest cavity <strong style="color:rgba(255,255,255,0.85);">volume increases</strong> &rarr; lung pressure drops below atmospheric &rarr; air rushes IN.</div>
+      </div>
+      <div style="flex:1;min-width:200px;background:rgba(231,76,60,0.1);border:1px solid rgba(231,76,60,0.3);border-radius:8px;padding:14px;">
+        <div style="font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--red-light);margin-bottom:6px;">&#8679; Exhale</div>
+        <div style="font-size:13px;color:rgba(255,255,255,0.7);line-height:1.5;">Diaphragm relaxes &rarr; rises upward &rarr; chest cavity <strong style="color:rgba(255,255,255,0.85);">volume decreases</strong> &rarr; lung pressure rises above atmospheric &rarr; air rushes OUT.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">The Muscles of Breathing</div>
+    <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:4px;">
+      <div style="flex:1;min-width:180px;background:rgba(255,255,255,0.03);border:1px solid var(--border);border-radius:6px;padding:14px;">
+        <div style="font-size:22px;margin-bottom:6px;">&#9660;</div>
+        <div style="font-size:13px;font-weight:700;color:var(--gold-light);margin-bottom:4px;">Diaphragm</div>
+        <div style="font-size:12px;color:rgba(255,255,255,0.55);line-height:1.5;">Dome-shaped muscle separating chest from abdomen. Primary breathing muscle. Contracts downward during inhalation, expanding chest vertically. When it relaxes, it rises back up, compressing the lungs.</div>
+      </div>
+      <div style="flex:1;min-width:180px;background:rgba(255,255,255,0.03);border:1px solid var(--border);border-radius:6px;padding:14px;">
+        <div style="font-size:22px;margin-bottom:6px;">🦴</div>
+        <div style="font-size:13px;font-weight:700;color:var(--gold-light);margin-bottom:4px;">Intercostal Muscles</div>
+        <div style="font-size:12px;color:rgba(255,255,255,0.55);line-height:1.5;">Located between ribs. External intercostals lift ribs outward during inhalation, expanding chest laterally. Internal intercostals pull ribs inward during forced exhalation, compressing the chest.</div>
+      </div>
+      <div style="flex:1;min-width:180px;background:rgba(255,255,255,0.03);border:1px solid var(--border);border-radius:6px;padding:14px;">
+        <div style="font-size:22px;margin-bottom:6px;">&#9899;</div>
+        <div style="font-size:13px;font-weight:700;color:var(--gold-light);margin-bottom:4px;">Abdominal Muscles</div>
+        <div style="font-size:12px;color:rgba(255,255,255,0.55);line-height:1.5;">Contract during forced exhalation (coughing, sneezing, exercise). Push abdominal organs upward against the diaphragm, further compressing the lungs and forcing air out.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">What Drives Breathing Rate?</div>
+    <div class="callout">
+      <strong>The biggest surprise:</strong> Breathing rate is controlled primarily by <strong>CO&#8322; levels</strong>, not O&#8322; levels. Chemoreceptors in the medulla oblongata and carotid bodies detect rising CO&#8322; in the blood. CO&#8322; dissolves in blood plasma to form carbonic acid (H&#8322;CO&#8323;), lowering blood pH. The brain responds to this pH drop by increasing breathing rate &mdash; not because you're running out of oxygen, but because you need to exhale excess CO&#8322;.
+    </div>
+  </div>
+
+  <div class="nav-row">
+    <div></div>
+    <button class="btn btn-primary" onclick="nextTab(1)">Diaphragm Simulator &#8594;</button>
+  </div>
+</div>
+
+<!-- ==================== TAB 2: DIAPHRAGM SIM ==================== -->
+<div class="tab-content" id="tab-2">
+  <div class="section-eyebrow">Tab 2 &bull; Diaphragm Simulator</div>
+  <div class="section-title">The Balloon-in-a-Jar Model</div>
+  <div class="section-intro">
+    The classic demonstration uses a balloon inside a sealed jar with a rubber membrane at the base. Pulling the membrane down simulates the diaphragm contracting — watch what happens to the balloon (lung) and pressure. This models the same mechanism in your body.
+  </div>
+
+  <div class="callout" style="margin-bottom:20px;">
+    <strong>&#127909; Reference video:</strong> <a href="https://www.youtube.com/watch?v=DAR9Ne57Cl4" target="_blank" style="color:var(--teal-light);text-decoration:underline;">Watch the balloon-in-a-jar demonstration on YouTube</a> — watch before or alongside this simulation.
+  </div>
+
+  <div class="card">
+    <div class="card-title">Interactive: Diaphragm &amp; Lung Pressure Model</div>
+    <div class="diaphragm-sim">
+
+      <svg id="breathSvg" viewBox="0 0 280 320" width="280" height="320" xmlns="http://www.w3.org/2000/svg">
+        <!-- Jar / thoracic cavity outline -->
+        <rect x="40" y="20" width="200" height="250" rx="10" fill="rgba(255,255,255,0.03)" stroke="rgba(255,255,255,0.2)" stroke-width="2"/>
+
+        <!-- RIBS suggestion -->
+        <path d="M 40 70 Q 70 60 140 60 Q 210 60 240 70" fill="none" stroke="rgba(255,255,255,0.12)" stroke-width="2" stroke-dasharray="4,3"/>
+        <path d="M 40 100 Q 70 90 140 90 Q 210 90 240 100" fill="none" stroke="rgba(255,255,255,0.12)" stroke-width="2" stroke-dasharray="4,3"/>
+        <path d="M 40 130 Q 70 120 140 120 Q 210 120 240 130" fill="none" stroke="rgba(255,255,255,0.12)" stroke-width="2" stroke-dasharray="4,3"/>
+
+        <!-- Trachea -->
+        <rect x="127" y="10" width="26" height="40" rx="4" fill="rgba(118,215,196,0.2)" stroke="rgba(118,215,196,0.5)" stroke-width="1.5"/>
+        <text x="140" y="6" font-size="9" fill="rgba(118,215,196,0.6)" text-anchor="middle">Trachea</text>
+
+        <!-- LEFT LUNG -->
+        <ellipse id="lung-left" cx="95" cy="145" rx="38" ry="60" fill="rgba(231,76,60,0.25)" stroke="rgba(231,76,60,0.5)" stroke-width="1.5"/>
+        <!-- RIGHT LUNG -->
+        <ellipse id="lung-right" cx="185" cy="145" rx="38" ry="60" fill="rgba(231,76,60,0.25)" stroke="rgba(231,76,60,0.5)" stroke-width="1.5"/>
+
+        <!-- Bronchi -->
+        <path d="M 140 50 L 107 90" stroke="rgba(118,215,196,0.4)" stroke-width="3" fill="none"/>
+        <path d="M 140 50 L 173 90" stroke="rgba(118,215,196,0.4)" stroke-width="3" fill="none"/>
+
+        <!-- DIAPHRAGM -->
+        <path id="diaphragm-path" d="M 45 220 Q 140 205 235 220" fill="none" stroke="var(--gold)" stroke-width="3" stroke-linecap="round"/>
+        <path id="diaphragm-fill" d="M 45 220 Q 140 205 235 220 L 235 270 Q 140 270 45 270 Z" fill="rgba(201,168,76,0.15)"/>
+
+        <!-- Arrows -->
+        <text id="air-arrow" x="140" y="38" font-size="18" fill="rgba(118,215,196,0)" text-anchor="middle" style="transition:fill 0.3s;">&#8659;</text>
+
+        <!-- Labels -->
+        <text x="95" y="148" font-size="9" fill="rgba(255,255,255,0.5)" text-anchor="middle">Left</text>
+        <text x="95" y="160" font-size="9" fill="rgba(255,255,255,0.5)" text-anchor="middle">Lung</text>
+        <text x="185" y="148" font-size="9" fill="rgba(255,255,255,0.5)" text-anchor="middle">Right</text>
+        <text x="185" y="160" font-size="9" fill="rgba(255,255,255,0.5)" text-anchor="middle">Lung</text>
+        <text x="140" y="240" font-size="9" fill="rgba(201,168,76,0.7)" text-anchor="middle">Diaphragm</text>
+
+        <!-- Pressure label -->
+        <text id="pressure-label" x="140" y="180" font-size="11" fill="rgba(255,255,255,0.3)" text-anchor="middle">Lung pressure: ~760 mmHg</text>
+      </svg>
+
+      <div class="breath-controls">
+        <button class="breath-btn" onclick="animateBreathe('inhale')">&#8681; Inhale (Pull Diaphragm Down)</button>
+        <button class="breath-btn exhale" onclick="animateBreathe('exhale')">&#8679; Exhale (Release Diaphragm)</button>
+      </div>
+
+      <div class="breath-state-label" id="breathStateLabel" style="background:rgba(255,255,255,0.05);color:rgba(255,255,255,0.4);border:1px solid rgba(255,255,255,0.1);">Press Inhale or Exhale to begin</div>
+
+      <div class="pressure-display">
+        <div class="pressure-chip" style="background:rgba(41,128,185,0.12);border:1px solid rgba(41,128,185,0.3);">
+          <div class="pressure-chip-val" id="lungPressure" style="color:var(--blue-light);">760</div>
+          <div class="pressure-chip-label">Lung Pressure (mmHg)</div>
+        </div>
+        <div class="pressure-chip" style="background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.1);">
+          <div class="pressure-chip-val" style="color:rgba(255,255,255,0.5);">760</div>
+          <div class="pressure-chip-label">Atmospheric (mmHg)</div>
+        </div>
+        <div class="pressure-chip" style="background:rgba(201,168,76,0.08);border:1px solid var(--border);">
+          <div class="pressure-chip-val" id="lungVolLabel" style="color:var(--gold-light);">Normal</div>
+          <div class="pressure-chip-label">Lung Volume</div>
+        </div>
+      </div>
+    </div>
+
+    <div id="sealed-question" style="margin-top:14px;">
+      <div class="card-title" style="margin-bottom:8px;">What if the seal breaks?</div>
+      <p style="font-size:13px;color:rgba(255,255,255,0.65);line-height:1.6;margin-bottom:10px;">In the balloon-jar model, what would happen if a hole appeared in the side of the jar? Click to reveal the answer &mdash; and think about what this means for a collapsed lung.</p>
+      <button class="btn btn-nav" style="font-size:11px;" onclick="document.getElementById('seal-answer').style.display='block';this.style.display='none';">&#9654; Reveal Answer</button>
+      <div id="seal-answer" style="display:none;" class="notice">
+        <strong>The balloon deflates</strong> and cannot re-inflate. Air leaks into the space between the jar wall and the balloon, equalizing pressure on both sides. There is no longer a pressure gradient to pull the balloon open. This is exactly what happens in a <strong>pneumothorax (collapsed lung)</strong>: air enters the pleural space (the sealed cavity around the lung), equalizing pressure, so the negative pressure that normally holds the lung open is lost. The lung collapses inward. A collapsed lung cannot exchange gas and is non-functional until the seal is restored (surgically).
+      </div>
+    </div>
+  </div>
+
+  <div class="nav-row">
+    <button class="btn btn-nav" onclick="prevTab(2)">&#8592; Back</button>
+    <button class="btn btn-primary" onclick="nextTab(2)">Chest Measurement &#8594;</button>
+  </div>
+</div>
+
+<!-- ==================== TAB 3: CHEST MEASUREMENT ==================== -->
+<div class="tab-content" id="tab-3">
+  <div class="section-eyebrow">Tab 3 &bull; Chest Measurement</div>
+  <div class="section-title">Measuring Your Chest Expansion</div>
+  <div class="section-intro">
+    Wrap a tape measure snugly under your armpits around the fullest part of your chest. Record your resting circumference, then take a deep breath and record the expanded circumference. Enter both below to calculate how much your chest expands during inhalation.
+  </div>
+
+  <div class="card">
+    <div class="card-title">Your Chest Circumference Measurements</div>
+    <div class="notice" style="margin-bottom:16px;">
+      <strong>How to measure:</strong> Use a tape measure or a piece of string + ruler. Measure in centimeters for best precision. Keep the tape horizontal and snug (not tight). Measure at rest first, then again at the peak of a deep breath.
+    </div>
+
+    <div class="measure-grid">
+      <div class="measure-group">
+        <div class="measure-label">&#128564; Resting circumference (cm)</div>
+        <input class="measure-input" id="chest-rest" type="number" step="0.1" min="0" placeholder="e.g. 88">
+      </div>
+      <div class="measure-group">
+        <div class="measure-label">&#129754; Deep breath circumference (cm)</div>
+        <input class="measure-input" id="chest-inhale" type="number" step="0.1" min="0" placeholder="e.g. 94">
+      </div>
+    </div>
+
+    <button class="calc-btn" onclick="calcChest()">&#9998; Calculate Expansion</button>
+    <div id="chest-error" style="color:var(--red-light);font-size:12px;margin-top:8px;min-height:18px;"></div>
+
+    <div class="chest-result" id="chestResult">
+      <div style="display:flex;gap:20px;flex-wrap:wrap;align-items:center;">
+        <div>
+          <div style="font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:rgba(255,255,255,0.35);margin-bottom:4px;">Your chest expanded by</div>
+          <div class="chest-result-main" id="chestDiff">—</div>
+          <div class="chest-result-sub" id="chestDiffSub">—</div>
+        </div>
+        <div id="chestVizWrap" class="chest-viz"></div>
+      </div>
+      <div style="margin-top:14px;font-size:13px;color:rgba(255,255,255,0.65);line-height:1.7;" id="chestInterpretation"></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">What You're Feeling: Diaphragm Movement</div>
+    <p style="font-size:13px;color:rgba(255,255,255,0.65);line-height:1.7;margin-bottom:14px;">Place your hand at the bottom of your sternum and breathe deeply. Your hand moves <strong style="color:var(--green-light);">outward/downward</strong> during inhalation (diaphragm pushing abdominal contents down) and <strong style="color:var(--red-light);">inward/upward</strong> during exhalation (diaphragm relaxing and rising).</p>
+    <div style="display:flex;gap:12px;flex-wrap:wrap;">
+      <div style="flex:1;min-width:200px;background:rgba(39,174,96,0.08);border:1px solid rgba(39,174,96,0.25);border-radius:6px;padding:12px;">
+        <div style="font-size:11px;font-weight:700;color:var(--green-light);margin-bottom:4px;">&#8681; INHALE</div>
+        <div style="font-size:12px;color:rgba(255,255,255,0.65);line-height:1.5;">Diaphragm contracts &rarr; pushes down &rarr; abdominal organs pushed outward &rarr; your hand moves <strong>OUT</strong>. Intercostals lift ribs &rarr; chest widens. Both movements increase thoracic volume simultaneously.</div>
+      </div>
+      <div style="flex:1;min-width:200px;background:rgba(231,76,60,0.08);border:1px solid rgba(231,76,60,0.25);border-radius:6px;padding:12px;">
+        <div style="font-size:11px;font-weight:700;color:var(--red-light);margin-bottom:4px;">&#8679; EXHALE (at rest)</div>
+        <div style="font-size:12px;color:rgba(255,255,255,0.65);line-height:1.5;">Diaphragm relaxes &rarr; rises back up &rarr; abdominal organs return &rarr; your hand moves <strong>IN</strong>. At rest, exhalation is passive — no muscle contraction needed, just elastic recoil of the lungs.</div>
+      </div>
+    </div>
+    <div class="callout" style="margin-top:14px;">
+      <strong>Can you breathe without expanding both chest AND abdomen?</strong> During a full breath, both must expand. The diaphragm moves down (expanding vertically) and the intercostals lift the ribs (expanding laterally). If you try to breathe using only one, you severely limit tidal volume. Some people habitually breathe with only chest movement ("chest breathers") — this is less efficient than diaphragmatic breathing.
+    </div>
+  </div>
+
+  <div class="nav-row">
+    <button class="btn btn-nav" onclick="prevTab(3)">&#8592; Back</button>
+    <button class="btn btn-primary" onclick="nextTab(3)">Breath-Hold Timer &#8594;</button>
+  </div>
+</div>
+
+<!-- ==================== TAB 4: BREATH HOLD ==================== -->
+<div class="tab-content" id="tab-4">
+  <div class="section-eyebrow">Tab 4 &bull; Breath-Hold Experiment</div>
+  <div class="section-title">Hyperventilation &amp; Breath-Holding</div>
+  <div class="section-intro">
+    This experiment reveals what truly drives your urge to breathe — CO&#8322; buildup, not oxygen depletion. Hyperventilating blows off excess CO&#8322;, which temporarily suppresses the urge to breathe and lets you hold your breath longer. Run all four trials, then repeat after exercise.
+  </div>
+
+  <div class="notice" style="margin-bottom:16px;">
+    <strong>&#9888; Safety note:</strong> Do not hyperventilate while standing, in water, or alone. If you feel dizzy, stop immediately and breathe normally. Never hold your breath in or near water after hyperventilating.
+  </div>
+
+  <div class="card">
+    <div class="card-title">Trial Setup</div>
+    <p style="font-size:13px;color:rgba(255,255,255,0.65);line-height:1.6;margin-bottom:12px;">
+      For each trial: <strong>(1)</strong> Breathe deeply and rapidly for 12 breaths (hyperventilate). <strong>(2)</strong> Click <em>Start Timer</em> and hold your breath as long as you can. <strong>(3)</strong> Click <em>Stop</em> when you must breathe. <strong>(4)</strong> Exhale, breathe once, then immediately hold your breath again for the "After Exhale" time. Repeat for 4 trials.
+    </p>
+
+    <div class="current-trial-indicator">
+      Trial:
+      <div class="trial-dot" id="td-1"></div>
+      <div class="trial-dot" id="td-2"></div>
+      <div class="trial-dot" id="td-3"></div>
+      <div class="trial-dot" id="td-4"></div>
+      <span id="trial-indicator-text" style="margin-left:4px;">Start Trial 1</span>
+    </div>
+
+    <div class="timer-display">
+      <div class="timer-number" id="timerDisplay">0.0</div>
+      <div class="timer-unit">seconds</div>
+      <div class="timer-state" id="timerState">Press Start to begin timing</div>
+    </div>
+
+    <div class="timer-controls">
+      <button class="timer-btn start" id="startBtn" onclick="startTimer()">&#9654; Start Timer</button>
+      <button class="timer-btn stop" id="stopBtn" onclick="stopTimer()" disabled>&#9632; I Need to Breathe!</button>
+      <button class="timer-btn next" id="nextTrialBtn" onclick="nextPhase()" disabled>&#8594; Next</button>
+    </div>
+
+    <div id="timerPhaseLabel" style="text-align:center;font-size:12px;color:rgba(255,255,255,0.4);margin-top:4px;margin-bottom:12px;">After hyperventilating</div>
+
+    <table class="trial-table">
+      <thead>
+        <tr>
+          <th>Trial</th>
+          <th>After Hyperventilating</th>
+          <th>After Exhale</th>
+        </tr>
+      </thead>
+      <tbody id="trialTableBody">
+        <tr><td style="color:var(--gold-light);font-weight:700;">1</td><td id="t1-hyper" style="color:rgba(255,255,255,0.3);">—</td><td id="t1-exhale" style="color:rgba(255,255,255,0.3);">—</td></tr>
+        <tr><td style="color:var(--gold-light);font-weight:700;">2</td><td id="t2-hyper" style="color:rgba(255,255,255,0.3);">—</td><td id="t2-exhale" style="color:rgba(255,255,255,0.3);">—</td></tr>
+        <tr><td style="color:var(--gold-light);font-weight:700;">3</td><td id="t3-hyper" style="color:rgba(255,255,255,0.3);">—</td><td id="t3-exhale" style="color:rgba(255,255,255,0.3);">—</td></tr>
+        <tr><td style="color:var(--gold-light);font-weight:700;">4</td><td id="t4-hyper" style="color:rgba(255,255,255,0.3);">—</td><td id="t4-exhale" style="color:rgba(255,255,255,0.3);">—</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card" id="exerciseCard">
+    <div class="card-title">&#127939; Exercise Trial &mdash; Run in Place for 3 Minutes, Then Hold Breath</div>
+    <p style="font-size:13px;color:rgba(255,255,255,0.65);line-height:1.6;margin-bottom:14px;">Run vigorously in place for 3 minutes, then immediately hold your breath and use the timer below. Compare this to your hyperventilation results above.</p>
+    <div class="exercise-timer">
+      <div style="font-size:13px;color:rgba(255,255,255,0.5);">Your breath-hold time after exercise:</div>
+      <div class="exercise-timer-num" id="exerciseTimerNum">0.0</div>
+      <div style="font-size:11px;color:rgba(255,255,255,0.3);">seconds</div>
+      <div style="display:flex;gap:10px;">
+        <button class="timer-btn start" onclick="startExerciseTimer()" id="exStartBtn">&#9654; Start</button>
+        <button class="timer-btn stop" onclick="stopExerciseTimer()" id="exStopBtn" disabled>&#9632; Stop</button>
+      </div>
+      <div id="exerciseResult" style="font-size:13px;color:rgba(255,255,255,0.5);min-height:20px;"></div>
+    </div>
+  </div>
+
+  <div class="nav-row">
+    <button class="btn btn-nav" onclick="prevTab(4)">&#8592; Back</button>
+    <button class="btn btn-primary" onclick="nextTab(4)">Gas Exchange &#8594;</button>
+  </div>
+</div>
+
+<!-- ==================== TAB 5: GAS EXCHANGE ==================== -->
+<div class="tab-content" id="tab-5">
+  <div class="section-eyebrow">Tab 5 &bull; Gas Exchange</div>
+  <div class="section-title">O&#8322; In, CO&#8322; Out: The Full Picture</div>
+  <div class="section-intro">
+    Breathing is only the first step. Once air reaches the alveoli, gas exchange occurs across incredibly thin membranes — driven entirely by diffusion down concentration gradients.
+  </div>
+
+  <div class="card">
+    <div class="card-title">The Pathway of a Breath</div>
+    <div class="gas-flow">
+      <div class="gas-step" style="background:rgba(22,160,133,0.08);border-color:rgba(22,160,133,0.3);">
+        <div class="gas-step-icon">&#128067;</div>
+        <div class="gas-step-text"><strong style="color:var(--teal-light);">Nose/Mouth</strong> — Air enters. Nasal passages warm, humidify, and filter it. Hairs and mucus trap particles.</div>
+        <div class="gas-step-val" style="color:var(--teal-light);">O&#8322; 21%</div>
+      </div>
+      <div class="gas-step" style="background:rgba(22,160,133,0.06);border-color:rgba(22,160,133,0.2);">
+        <div class="gas-step-icon">&#11015;</div>
+        <div class="gas-step-text"><strong style="color:var(--teal-light);">Trachea &rarr; Bronchi &rarr; Bronchioles</strong> — Airways branch like a tree, conducting air to alveoli. No gas exchange here — this is "dead space."</div>
+        <div class="gas-step-val" style="color:rgba(255,255,255,0.3);">Conducting</div>
+      </div>
+      <div class="gas-step" style="background:rgba(231,76,60,0.08);border-color:rgba(231,76,60,0.25);">
+        <div class="gas-step-icon">&#127880;</div>
+        <div class="gas-step-text"><strong style="color:var(--red-light);">Alveoli</strong> — Tiny air sacs, ~700 million of them. Walls are one cell thick. Surrounded by capillaries. Surface area ~70 m² (size of a tennis court). This is where gas exchange happens.</div>
+        <div class="gas-step-val" style="color:var(--red-light);">Exchange &#8595;</div>
+      </div>
+      <div class="gas-step" style="background:rgba(41,128,185,0.08);border-color:rgba(41,128,185,0.25);">
+        <div class="gas-step-icon">&#128149;</div>
+        <div class="gas-step-text"><strong style="color:var(--blue-light);">Pulmonary Capillaries</strong> — O&#8322; diffuses from alveoli into blood (high O&#8322; in air &rarr; low O&#8322; in deoxygenated blood). CO&#8322; diffuses the opposite direction (high CO&#8322; in blood &rarr; low CO&#8322; in alveoli).</div>
+        <div class="gas-step-val" style="color:var(--blue-light);">O&#8322; &#8596; CO&#8322;</div>
+      </div>
+      <div class="gas-step" style="background:rgba(142,68,173,0.08);border-color:rgba(142,68,173,0.25);">
+        <div class="gas-step-icon">&#10084;</div>
+        <div class="gas-step-text"><strong style="color:var(--purple-light);">Heart &rarr; Body</strong> — Oxygenated blood travels from lungs to left heart and out to tissues. At tissues, O&#8322; diffuses into cells and CO&#8322; diffuses into blood, which returns to the lungs.</div>
+        <div class="gas-step-val" style="color:var(--purple-light);">&#128101; Systemic</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">The CO&#8322; Sensor: Why Your Breathing Rate Changes</div>
+    <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:4px;">
+      <div style="flex:1;min-width:220px;background:rgba(230,126,34,0.08);border:1px solid rgba(230,126,34,0.25);border-radius:8px;padding:14px;">
+        <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--orange-light);margin-bottom:6px;">&#128165; After Exercise</div>
+        <div style="font-size:12px;color:rgba(255,255,255,0.65);line-height:1.5;">Muscles produce CO&#8322; rapidly. Blood CO&#8322; rises. pH drops (acidosis). Chemoreceptors fire. Breathing rate &amp; depth increase dramatically. You can hold your breath for only a very short time because CO&#8322; already saturates your blood.</div>
+      </div>
+      <div style="flex:1;min-width:220px;background:rgba(41,128,185,0.08);border:1px solid rgba(41,128,185,0.25);border-radius:8px;padding:14px;">
+        <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--blue-light);margin-bottom:6px;">&#129754; After Hyperventilating</div>
+        <div style="font-size:12px;color:rgba(255,255,255,0.65);line-height:1.5;">Rapid breathing blows off CO&#8322; faster than it's produced. Blood CO&#8322; drops. pH rises (alkalosis). Chemoreceptors go quiet. The urge to breathe is suppressed — you can hold your breath much longer because it takes time for CO&#8322; to rebuild.</div>
+      </div>
+    </div>
+    <div class="callout" style="margin-top:14px;">
+      <strong>The proof from your experiment:</strong> If O&#8322; ran out equally fast in both cases, holding your breath after hyperventilating vs. after exercise would yield similar times. But they don't — hyperventilation allows much longer breath holds. This proves that CO&#8322; accumulation (not O&#8322; depletion) is what drives the urge to breathe.
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Lung Volumes (Reference)</div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px;margin-top:4px;">
+      <div style="background:rgba(255,255,255,0.03);border:1px solid var(--border);border-radius:6px;padding:12px;text-align:center;">
+        <div style="font-size:18px;font-weight:700;color:var(--gold-light);font-family:'Crimson Pro',serif;">~500 mL</div>
+        <div style="font-size:11px;font-weight:700;color:rgba(255,255,255,0.7);margin:4px 0;">Tidal Volume</div>
+        <div style="font-size:10px;color:rgba(255,255,255,0.35);">Air per normal breath at rest</div>
+      </div>
+      <div style="background:rgba(255,255,255,0.03);border:1px solid var(--border);border-radius:6px;padding:12px;text-align:center;">
+        <div style="font-size:18px;font-weight:700;color:var(--blue-light);font-family:'Crimson Pro',serif;">~3,100 mL</div>
+        <div style="font-size:11px;font-weight:700;color:rgba(255,255,255,0.7);margin:4px 0;">Inspiratory Reserve</div>
+        <div style="font-size:10px;color:rgba(255,255,255,0.35);">Extra air you can inhale beyond tidal</div>
+      </div>
+      <div style="background:rgba(255,255,255,0.03);border:1px solid var(--border);border-radius:6px;padding:12px;text-align:center;">
+        <div style="font-size:18px;font-weight:700;color:var(--orange-light);font-family:'Crimson Pro',serif;">~1,200 mL</div>
+        <div style="font-size:11px;font-weight:700;color:rgba(255,255,255,0.7);margin:4px 0;">Expiratory Reserve</div>
+        <div style="font-size:10px;color:rgba(255,255,255,0.35);">Extra air you can force out</div>
+      </div>
+      <div style="background:rgba(255,255,255,0.03);border:1px solid var(--border);border-radius:6px;padding:12px;text-align:center;">
+        <div style="font-size:18px;font-weight:700;color:var(--red-light);font-family:'Crimson Pro',serif;">~1,200 mL</div>
+        <div style="font-size:11px;font-weight:700;color:rgba(255,255,255,0.7);margin:4px 0;">Residual Volume</div>
+        <div style="font-size:10px;color:rgba(255,255,255,0.35);">Air always remaining (lungs never fully empty)</div>
+      </div>
+      <div style="background:rgba(201,168,76,0.08);border:1px solid var(--border);border-radius:6px;padding:12px;text-align:center;">
+        <div style="font-size:18px;font-weight:700;color:var(--gold-light);font-family:'Crimson Pro',serif;">~4,800 mL</div>
+        <div style="font-size:11px;font-weight:700;color:rgba(255,255,255,0.7);margin:4px 0;">Vital Capacity</div>
+        <div style="font-size:10px;color:rgba(255,255,255,0.35);">Max air exhaled after max inhalation</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="nav-row">
+    <button class="btn btn-nav" onclick="prevTab(5)">&#8592; Back</button>
+    <button class="btn btn-primary" onclick="nextTab(5)">Investigation Questions &#8594;</button>
+  </div>
+</div>
+
+<!-- ==================== TAB 6: INVESTIGATION ==================== -->
+<div class="tab-content" id="tab-6">
+  <div class="section-eyebrow">Tab 6 &bull; Investigation</div>
+  <div class="section-title">Investigation Questions</div>
+  <div class="section-intro">
+    Answer each question based on your experiments and what you explored in this lab. Use your own words. Copy your responses into Canvas when finished.
+  </div>
+
+  <div class="investigation-section">
+    <div class="inv-section-title">Section A &bull; Diaphragm &amp; Lung Mechanics</div>
+    <div class="question-block">
+      <div class="question-text"><span class="question-num">1</span><div>Based on the balloon-in-a-jar model, what happens to the balloons (lungs) when the diaphragm membrane is pulled down? When it is pushed back up? Explain the pressure-volume relationship that causes this.</div></div>
+      <textarea class="answer-area" id="q1" placeholder="When pulled down: ...&#10;When pushed back: ...&#10;Why (Boyle's Law): ..." oninput="updateExport()"></textarea>
+    </div>
+    <div class="question-block">
+      <div class="question-text"><span class="question-num">2</span><div>What would happen if the seal at the base of the jar was broken? Connect this to what happens during a collapsed lung (pneumothorax). Would a collapsed lung be functional? Why or why not?</div></div>
+      <textarea class="answer-area" id="q2" placeholder="Type your response here..." oninput="updateExport()"></textarea>
+    </div>
+  </div>
+
+  <div class="investigation-section">
+    <div class="inv-section-title">Section B &bull; Chest &amp; Diaphragm Measurements</div>
+    <div class="question-block">
+      <div class="question-text"><span class="question-num">3</span><div>Record your chest measurements: initial circumference, circumference after deep breath, and how much your chest enlarged. What caused this enlargement? Be specific about which muscles were involved.</div></div>
+      <textarea class="answer-area" id="q3" placeholder="Resting circumference: ___ cm&#10;After deep breath: ___ cm&#10;Enlargement: ___ cm&#10;Muscles involved: ..." oninput="updateExport()"></textarea>
+    </div>
+    <div class="question-block">
+      <div class="question-text"><span class="question-num">4</span><div>When you placed your hand below your sternum and inhaled, which direction did your hand move? Which direction during exhalation? Explain what is happening anatomically in each case.</div></div>
+      <textarea class="answer-area" id="q4" placeholder="During inhale: ...&#10;During exhale: ...&#10;Anatomical explanation: ..." oninput="updateExport()"></textarea>
+    </div>
+    <div class="question-block">
+      <div class="question-text"><span class="question-num">5</span><div>Can you take a deep breath without expanding both your chest and your abdomen? Why or why not? What happens to your abdominal muscles and intercostal muscles during exhalation?</div></div>
+      <textarea class="answer-area" id="q5" placeholder="Type your response here..." oninput="updateExport()"></textarea>
+    </div>
+  </div>
+
+  <div class="investigation-section">
+    <div class="inv-section-title">Section C &bull; Breath-Hold Experiment</div>
+    <div class="question-block">
+      <div class="question-text"><span class="question-num">6</span><div>Record your breath-hold data table from the four trials. Does deep breathing (hyperventilation) get easier or harder as trials continue? What pattern do you observe across trials?</div></div>
+      <textarea class="answer-area" id="q6" placeholder="Trial 1: After hyper = ___ s / After exhale = ___ s&#10;Trial 2: ...&#10;Trial 3: ...&#10;Trial 4: ...&#10;Pattern observed: ..." style="min-height:140px;" oninput="updateExport()"></textarea>
+    </div>
+    <div class="question-block">
+      <div class="question-text"><span class="question-num">7</span><div>How would you explain the data? Why can you hold your breath longer after hyperventilating than after normal breathing or after exercise?</div></div>
+      <textarea class="answer-area" id="q7" placeholder="Type your response here..." oninput="updateExport()"></textarea>
+    </div>
+    <div class="question-block">
+      <div class="question-text"><span class="question-num">8</span><div>How long were you able to hold your breath after running in place for 3 minutes? How does this compare to your hyperventilation results? What causes your breathing rate to increase during exercise — is it the increase in CO&#8322;, the depletion of O&#8322;, or both? Explain your reasoning with evidence from this experiment.</div></div>
+      <textarea class="answer-area" id="q8" placeholder="After exercise: ___ seconds&#10;Comparison: ...&#10;Primary driver: ..." oninput="updateExport()"></textarea>
+    </div>
+  </div>
+
+  <div class="investigation-section">
+    <div class="inv-section-title">Section D &bull; Gas Exchange</div>
+    <div class="question-block">
+      <div class="question-text"><span class="question-num">9</span><div>Explain how gas exchange occurs in the alveoli. What drives O&#8322; into the blood and CO&#8322; out of the blood? What structural features of the alveoli make them highly efficient for gas exchange?</div></div>
+      <textarea class="answer-area" id="q9" placeholder="Type your response here..." oninput="updateExport()"></textarea>
+    </div>
+    <div class="question-block">
+      <div class="question-text"><span class="question-num">10</span><div>A patient has emphysema, a condition where alveoli break down and merge into larger, irregular air spaces. Predict specifically how this would affect gas exchange and the patient's ability to exercise. Explain your reasoning.</div></div>
+      <textarea class="answer-area" id="q10" placeholder="Type your response here..." oninput="updateExport()"></textarea>
+    </div>
+  </div>
+
+  <div class="export-box">
+    <div class="export-title">&#128203; Canvas Submission</div>
+    <p style="font-size:12px;color:rgba(255,255,255,0.5);margin-bottom:10px;">Your responses appear here as you type. Copy and paste into your Canvas assignment.</p>
+    <textarea class="export-area" id="exportArea" readonly placeholder="Your answers will appear here as you type above..."></textarea>
+    <div class="export-btns">
+      <button class="btn btn-primary" onclick="copyExport()">&#128203; Copy to Clipboard</button>
+      <button class="btn btn-secondary" onclick="printLab()">&#128424; Print / Save as PDF</button>
+    </div>
+    <p style="font-size:11px;color:rgba(255,255,255,0.3);margin-top:10px;">Responses are not saved automatically. Copy before closing this tab.</p>
+  </div>
+
+  <div class="nav-row">
+    <button class="btn btn-nav" onclick="prevTab(6)">&#8592; Back</button>
+    <div></div>
+  </div>
+</div>
+
+<script>
+  // ===== TAB NAV =====
+  const tabsVisited = new Set([1]);
+  function showTab(num) {
+    document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById('tab-' + num).classList.add('active');
+    document.getElementById('tab-btn-' + num).classList.add('active');
+    tabsVisited.add(num);
+    updateProgress();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    for (let i = 1; i < num; i++) {
+      const el = document.getElementById('tab-num-' + i);
+      if (el) { el.textContent = '\u2713'; document.getElementById('tab-btn-' + i).classList.add('complete'); }
+    }
+  }
+  function nextTab(n) { showTab(n + 1); }
+  function prevTab(n) { showTab(n - 1); }
+  function updateProgress() {
+    document.getElementById('progressBar').style.width = Math.min((tabsVisited.size / 6) * 100, 100) + '%';
+  }
+
+  // ===== DIAPHRAGM ANIMATION =====
+  let breathState = 'neutral';
+
+  function animateBreathe(direction) {
+    breathState = direction;
+    const lungL = document.getElementById('lung-left');
+    const lungR = document.getElementById('lung-right');
+    const diaphragm = document.getElementById('diaphragm-path');
+    const diaphragmFill = document.getElementById('diaphragm-fill');
+    const pressure = document.getElementById('lungPressure');
+    const volLabel = document.getElementById('lungVolLabel');
+    const stateLabel = document.getElementById('breathStateLabel');
+    const airArrow = document.getElementById('air-arrow');
+    const pressureLabel = document.getElementById('pressure-label');
+
+    if (direction === 'inhale') {
+      // Lungs expand
+      lungL.setAttribute('rx', '46'); lungL.setAttribute('ry', '68');
+      lungL.setAttribute('cy', '140');
+      lungR.setAttribute('rx', '46'); lungR.setAttribute('ry', '68');
+      lungR.setAttribute('cy', '140');
+      // Diaphragm drops
+      diaphragm.setAttribute('d', 'M 45 240 Q 140 228 235 240');
+      diaphragmFill.setAttribute('d', 'M 45 240 Q 140 228 235 240 L 235 270 Q 140 270 45 270 Z');
+      // Pressure drops
+      pressure.textContent = '758';
+      volLabel.textContent = 'Expanded';
+      stateLabel.textContent = '\u2193 Inhaling \u2014 diaphragm contracts, volume increases, pressure drops, air flows IN';
+      stateLabel.style.background = 'rgba(41,128,185,0.2)';
+      stateLabel.style.color = 'var(--blue-light)';
+      stateLabel.style.border = '1px solid rgba(41,128,185,0.4)';
+      airArrow.style.fill = 'rgba(118,215,196,0.8)';
+      airArrow.textContent = '\u2B07';
+      pressureLabel.textContent = 'Lung pressure: 758 mmHg < 760 atm \u2192 air flows IN';
+    } else {
+      // Lungs compress
+      lungL.setAttribute('rx', '30'); lungL.setAttribute('ry', '50');
+      lungL.setAttribute('cy', '150');
+      lungR.setAttribute('rx', '30'); lungR.setAttribute('ry', '50');
+      lungR.setAttribute('cy', '150');
+      // Diaphragm rises
+      diaphragm.setAttribute('d', 'M 45 200 Q 140 185 235 200');
+      diaphragmFill.setAttribute('d', 'M 45 200 Q 140 185 235 200 L 235 270 Q 140 270 45 270 Z');
+      // Pressure rises
+      pressure.textContent = '762';
+      volLabel.textContent = 'Compressed';
+      stateLabel.textContent = '\u2191 Exhaling \u2014 diaphragm relaxes, volume decreases, pressure rises, air flows OUT';
+      stateLabel.style.background = 'rgba(231,76,60,0.15)';
+      stateLabel.style.color = 'var(--red-light)';
+      stateLabel.style.border = '1px solid rgba(231,76,60,0.3)';
+      airArrow.style.fill = 'rgba(231,76,60,0.8)';
+      airArrow.textContent = '\u2B06';
+      pressureLabel.textContent = 'Lung pressure: 762 mmHg > 760 atm \u2192 air flows OUT';
+    }
+  }
+
+  // ===== CHEST MEASUREMENT =====
+  function calcChest() {
+    const rest = parseFloat(document.getElementById('chest-rest').value);
+    const inhale = parseFloat(document.getElementById('chest-inhale').value);
+    const err = document.getElementById('chest-error');
+
+    if (isNaN(rest) || isNaN(inhale) || rest <= 0 || inhale <= 0) {
+      err.textContent = 'Please enter both measurements.'; return;
+    }
+    if (inhale <= rest) {
+      err.textContent = 'Your expanded measurement should be larger than resting. Try again!'; return;
+    }
+    err.textContent = '';
+
+    const diff = (inhale - rest).toFixed(1);
+    const pct = ((inhale - rest) / rest * 100).toFixed(1);
+
+    document.getElementById('chestDiff').textContent = diff + ' cm';
+    document.getElementById('chestDiffSub').textContent = pct + '% expansion from resting (' + rest + ' \u2192 ' + inhale + ' cm)';
+
+    // Draw circles
+    const wrap = document.getElementById('chestVizWrap');
+    const scale = 60;
+    const restR = scale / 2;
+    const inhaleR = scale / 2 * (inhale / rest);
+    wrap.innerHTML = `
+      <div class="chest-circle-wrap">
+        <svg viewBox="0 0 ${restR*2+4} ${restR*2+4}" width="${restR*2+4}" height="${restR*2+4}">
+          <circle cx="${restR+2}" cy="${restR+2}" r="${restR}" fill="rgba(255,255,255,0.05)" stroke="rgba(255,255,255,0.25)" stroke-width="2"/>
+        </svg>
+        <div class="chest-circle-label">Resting<br>${rest} cm</div>
+      </div>
+      <div class="chest-arrow">&#8594;</div>
+      <div class="chest-circle-wrap">
+        <svg viewBox="0 0 ${inhaleR*2+4} ${inhaleR*2+4}" width="${inhaleR*2+4}" height="${inhaleR*2+4}">
+          <circle cx="${inhaleR+2}" cy="${inhaleR+2}" r="${inhaleR}" fill="rgba(41,128,185,0.15)" stroke="rgba(41,128,185,0.5)" stroke-width="2"/>
+        </svg>
+        <div class="chest-circle-label">Inhaled<br>${inhale} cm</div>
+      </div>
+    `;
+
+    const interp = parseFloat(diff) < 3
+      ? 'Your expansion is modest. This is typical for shallow breathing. Deep breathing engages both the intercostals and diaphragm more fully.'
+      : parseFloat(diff) < 6
+      ? 'Good expansion! You\'re engaging your intercostal muscles and diaphragm effectively during inhalation.'
+      : 'Excellent expansion! You have strong respiratory muscle engagement and good chest compliance.';
+
+    document.getElementById('chestInterpretation').textContent = interp;
+    document.getElementById('chestResult').style.display = 'block';
+
+    // Pre-fill Q3
+    const q3 = document.getElementById('q3');
+    if (!q3.value.trim()) {
+      q3.value = `Resting circumference: ${rest} cm\nAfter deep breath: ${inhale} cm\nEnlargement: ${diff} cm (${pct}%)\n\nMuscles involved: `;
+      updateExport();
+    }
+  }
+
+  // ===== BREATH-HOLD TIMER =====
+  let timerInterval = null;
+  let timerSeconds = 0;
+  let currentTrial = 1;
+  let currentPhase = 'hyper'; // 'hyper' or 'exhale'
+  const trialData = {
+    1: { hyper: null, exhale: null },
+    2: { hyper: null, exhale: null },
+    3: { hyper: null, exhale: null },
+    4: { hyper: null, exhale: null },
+  };
+
+  function updateTrialIndicators() {
+    for (let i = 1; i <= 4; i++) {
+      const dot = document.getElementById('td-' + i);
+      const t = trialData[i];
+      if (t.exhale !== null) dot.className = 'trial-dot done';
+      else if (i === currentTrial) dot.className = 'trial-dot active';
+      else dot.className = 'trial-dot';
+    }
+    const txt = currentTrial <= 4
+      ? `Trial ${currentTrial} — ${currentPhase === 'hyper' ? 'After Hyperventilating' : 'After Exhale'}`
+      : 'All trials complete!';
+    document.getElementById('trial-indicator-text').textContent = txt;
+    document.getElementById('timerPhaseLabel').textContent = currentPhase === 'hyper' ? 'After hyperventilating' : 'After exhale';
+  }
+
+  function startTimer() {
+    timerSeconds = 0;
+    document.getElementById('timerDisplay').textContent = '0.0';
+    document.getElementById('timerDisplay').className = 'timer-number';
+    document.getElementById('timerState').textContent = 'Holding breath... click STOP when you need to breathe!';
+    document.getElementById('startBtn').disabled = true;
+    document.getElementById('stopBtn').disabled = false;
+    document.getElementById('nextTrialBtn').disabled = true;
+
+    timerInterval = setInterval(() => {
+      timerSeconds += 0.1;
+      const disp = timerSeconds.toFixed(1);
+      document.getElementById('timerDisplay').textContent = disp;
+      if (timerSeconds > 30) document.getElementById('timerDisplay').className = 'timer-number warning';
+      if (timerSeconds > 60) document.getElementById('timerDisplay').className = 'timer-number danger';
+    }, 100);
+  }
+
+  function stopTimer() {
+    clearInterval(timerInterval);
+    const t = parseFloat(timerSeconds.toFixed(1));
+    document.getElementById('stopBtn').disabled = true;
+    document.getElementById('timerState').textContent = `Recorded: ${t}s`;
+
+    // Store
+    trialData[currentTrial][currentPhase] = t;
+    const cellId = `t${currentTrial}-${currentPhase === 'hyper' ? 'hyper' : 'exhale'}`;
+    const cell = document.getElementById(cellId);
+    if (cell) {
+      const maxT = 120;
+      const barW = Math.min(Math.round((t / maxT) * 100), 100);
+      const barColor = currentPhase === 'hyper' ? 'var(--blue)' : 'var(--red)';
+      cell.innerHTML = `<div class="trial-bar"><span class="trial-cell">${t}s</span><div class="trial-bar-track"><div class="trial-bar-fill" style="width:${barW}%;background:${barColor};"></div></div></div>`;
+      cell.style.color = '';
+    }
+
+    // Determine next action
+    if (currentPhase === 'hyper') {
+      document.getElementById('nextTrialBtn').textContent = '\u2192 Hold After Exhale';
+      document.getElementById('nextTrialBtn').disabled = false;
+    } else {
+      if (currentTrial < 4) {
+        document.getElementById('nextTrialBtn').textContent = `\u2192 Start Trial ${currentTrial + 1}`;
+        document.getElementById('nextTrialBtn').disabled = false;
+      } else {
+        document.getElementById('nextTrialBtn').textContent = '\u2713 All Done!';
+        document.getElementById('nextTrialBtn').disabled = true;
+        document.getElementById('timerState').textContent = 'All 4 trials complete! Scroll down for the exercise trial.';
+        document.getElementById('startBtn').disabled = true;
+      }
+    }
+    updateTrialIndicators();
+  }
+
+  function nextPhase() {
+    if (currentPhase === 'hyper') {
+      currentPhase = 'exhale';
+      document.getElementById('timerState').textContent = 'Now: exhale, take one breath, then hold. Click Start.';
+    } else {
+      currentTrial++;
+      currentPhase = 'hyper';
+      document.getElementById('timerState').textContent = `Trial ${currentTrial}: Hyperventilate 12 breaths, then click Start.`;
+    }
+    document.getElementById('startBtn').disabled = false;
+    document.getElementById('nextTrialBtn').disabled = true;
+    document.getElementById('timerDisplay').textContent = '0.0';
+    document.getElementById('timerDisplay').className = 'timer-number';
+    updateTrialIndicators();
+  }
+
+  // Exercise timer
+  let exInterval = null; let exSeconds = 0;
+  function startExerciseTimer() {
+    exSeconds = 0;
+    document.getElementById('exerciseTimerNum').textContent = '0.0';
+    document.getElementById('exStartBtn').disabled = true;
+    document.getElementById('exStopBtn').disabled = false;
+    exInterval = setInterval(() => {
+      exSeconds += 0.1;
+      document.getElementById('exerciseTimerNum').textContent = exSeconds.toFixed(1);
+    }, 100);
+  }
+
+  function stopExerciseTimer() {
+    clearInterval(exInterval);
+    document.getElementById('exStopBtn').disabled = true;
+    const t = exSeconds.toFixed(1);
+    document.getElementById('exerciseResult').textContent = `Recorded: ${t} seconds after exercise. Compare this to your hyperventilation trials!`;
+  }
+
+  updateTrialIndicators();
+
+  // ===== EXPORT =====
+  const questions = [
+    { id: 'q1', label: 'Q1: Balloon-Jar Model \u2014 Diaphragm Movement & Pressure' },
+    { id: 'q2', label: 'Q2: Broken Seal & Collapsed Lung (Pneumothorax)' },
+    { id: 'q3', label: 'Q3: Chest Circumference Measurements & Muscle Involvement' },
+    { id: 'q4', label: 'Q4: Diaphragm Hand Movement During Breathing' },
+    { id: 'q5', label: 'Q5: Can You Breathe Without Expanding Both Chest & Abdomen?' },
+    { id: 'q6', label: 'Q6: Breath-Hold Data Table & Pattern' },
+    { id: 'q7', label: 'Q7: Explaining the Hyperventilation Effect' },
+    { id: 'q8', label: 'Q8: Exercise Breath-Hold & Primary Driver of Breathing Rate' },
+    { id: 'q9', label: 'Q9: Alveolar Gas Exchange Mechanism' },
+    { id: 'q10', label: 'Q10: Emphysema & Surface Area Effects' },
+  ];
+
+  function updateExport() {
+    const header = 'BIO102L \u2014 Respiratory System Lab\nInvestigation Responses\n' + '='.repeat(50) + '\n\n';
+    const body = questions.map(q => {
+      const val = document.getElementById(q.id)?.value?.trim() || '(no response)';
+      return q.label + '\n' + '-'.repeat(30) + '\n' + val;
+    }).join('\n\n');
+    document.getElementById('exportArea').value = header + body;
+  }
+
+  function copyExport() {
+    updateExport();
+    const area = document.getElementById('exportArea');
+    area.select(); area.setSelectionRange(0, 99999);
+    navigator.clipboard.writeText(area.value).then(() => {
+      const btn = event.target; const orig = btn.textContent;
+      btn.textContent = '\u2713 Copied!';
+      setTimeout(() => btn.textContent = orig, 2000);
+    }).catch(() => { area.select(); document.execCommand('copy'); });
+  }
+
+  function printLab() {
+    updateExport();
+    const content = document.getElementById('exportArea').value;
+    const win = window.open('', '_blank');
+    win.document.write(`<!DOCTYPE html><html><head><title>BIO102L Respiratory System Lab</title><style>body{font-family:Georgia,serif;max-width:700px;margin:40px auto;color:#222;line-height:1.7;}h1{font-size:22px;border-bottom:2px solid #333;padding-bottom:8px;}pre{white-space:pre-wrap;font-family:Georgia,serif;font-size:14px;}</style></head><body><h1>BIO102L \u2014 Respiratory System Lab</h1><pre>${content.replace(/</g,'&lt;')}</pre></body></html>`);
+    win.document.close(); win.print();
+  }
+
+  updateExport();
+</script>
+</body>
+</html>
